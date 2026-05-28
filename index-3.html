@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Gurukul — AI-Powered Dental Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory: #F8F5F0;
+    --deep: #0F1F2E;
+    --teal: #0A6E6E;
+    --teal-light: #E0F4F4;
+    --teal-mid: #1A9A9A;
+    --gold: #C8952A;
+    --gold-light: #FDF3E0;
+    --muted: #6B7A8D;
+    --white: #FFFFFF;
+    --border: rgba(15,31,46,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--deep); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--teal);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white;
+    border: none; border-radius: 8px;
+    padding: 10px 22px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #085858; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(10,110,110,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,149,42,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light); color: var(--teal);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.82rem; font-weight: 500; margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--teal); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--deep); margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero p {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.75; margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    border: none; border-radius: 10px;
+    padding: 14px 28px; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #085858; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--deep);
+    border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 13px 28px; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 44px;
+    padding-top: 32px; border-top: 1px solid var(--border);
+  }
+  .stat-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--deep);
+  }
+  .stat-item p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* HERO VISUAL */
+  .hero-visual { position: relative; }
+  .hero-card-main {
+    background: white; border-radius: 20px;
+    padding: 28px; border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(15,31,46,0.08);
+  }
+  .hero-card-main .card-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #0A9090);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600; font-size: 0.9rem;
+  }
+  .card-header-text h4 { font-size: 0.95rem; font-weight: 600; }
+  .card-header-text p { font-size: 0.8rem; color: var(--muted); }
+  .progress-list { display: flex; flex-direction: column; gap: 14px; }
+  .progress-item { }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 6px; background: var(--teal-light); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--teal); border-radius: 3px;
+    animation: grow 1.5s ease-out forwards;
+  }
+  @keyframes grow { from { width: 0; } }
+  .floating-badge {
+    position: absolute; background: white;
+    border-radius: 14px; padding: 12px 16px;
+    box-shadow: 0 8px 30px rgba(15,31,46,0.12);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; font-weight: 500;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .badge-top { top: -20px; right: -20px; animation-delay: 0.5s; }
+  .badge-bottom { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+  .badge-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .badge-icon.gold { background: var(--gold-light); }
+  .badge-icon.teal { background: var(--teal-light); }
+
+  /* SECTION COMMON */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    color: var(--deep); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* FEATURES */
+  .features { background: white; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 56px;
+    border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  }
+  .feature-card {
+    padding: 36px 30px; background: white;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .feature-card:hover { background: var(--ivory); }
+  .feature-card + .feature-card { border-left: 1px solid var(--border); }
+  .feature-card:nth-child(4) { border-top: 1px solid var(--border); border-left: none; }
+  .feature-card:nth-child(5) { border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+  .feature-card:nth-child(6) { border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+  .feat-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--teal-light); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feat-icon svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+  .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--deep); color: white; }
+  .how .section-title { color: white; }
+  .how .section-sub { color: rgba(255,255,255,0.55); }
+  .how .section-tag { color: var(--teal-mid); }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 56px; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 24px; left: calc(12.5% + 24px); right: calc(12.5% + 24px);
+    height: 1px; background: rgba(255,255,255,0.12);
+  }
+  .step { padding: 0 24px; text-align: center; }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(26,154,154,0.2); border: 1px solid rgba(26,154,154,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--teal-mid); margin: 0 auto 20px; position: relative; z-index: 1;
+  }
+  .step h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; color: white; }
+  .step p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+  /* PROGRAMS */
+  .programs { background: var(--ivory); }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .program-card {
+    background: white; border-radius: 18px;
+    border: 1px solid var(--border); padding: 30px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(15,31,46,0.1); }
+  .program-card.featured {
+    background: var(--teal); border-color: var(--teal); color: white;
+  }
+  .program-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--teal);
+    background: var(--teal-light); padding: 4px 10px; border-radius: 6px;
+    display: inline-block; margin-bottom: 16px;
+  }
+  .program-card.featured .program-tag {
+    background: rgba(255,255,255,0.2); color: white;
+  }
+  .program-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .program-card p { font-size: 0.85rem; line-height: 1.65; color: var(--muted); margin-bottom: 20px; }
+  .program-card.featured p { color: rgba(255,255,255,0.75); }
+  .program-meta {
+    display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted);
+    border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px;
+  }
+  .program-card.featured .program-meta { border-top-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.65); }
+  .program-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: white; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .testi-card {
+    background: var(--ivory); border-radius: 16px;
+    padding: 28px; border: 1px solid var(--border);
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 14px; }
+  .testi-card blockquote {
+    font-size: 0.9rem; line-height: 1.7; color: var(--deep);
+    margin-bottom: 20px; font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-weight: 600; font-size: 0.85rem; color: var(--teal);
+  }
+  .testi-info h5 { font-size: 0.88rem; font-weight: 600; }
+  .testi-info p { font-size: 0.78rem; color: var(--muted); }
+
+  /* CTA */
+  .cta-section {
+    background: var(--deep); padding: 90px 5%;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(10,110,110,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: white; margin-bottom: 16px; position: relative;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.55); font-size: 1rem;
+    margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto;
+    position: relative;
+  }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; position: relative; }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 5% 32px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    font-weight: 700; color: white; text-decoration: none;
+  }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; }
+  .footer-links a:hover { color: white; }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; width: 100%; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+  @media (max-width: 900px) {
+    .hero-inner, .features-grid, .programs-grid, .testi-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .steps::before { display: none; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+    .feature-card + .feature-card { border-left: none; border-top: 1px solid var(--border); }
+    .feature-card:nth-child(4), .feature-card:nth-child(5), .feature-card:nth-child(6) { border-left: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    Dental Gurukul
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta">Start Learning</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">India's First AI Dental Education Platform</div>
+      <h1>Elevate Your <span>Dental Practice</span> with AI Coaching</h1>
+      <p>Dental Gurukul is a complete ecosystem for AI-powered coaching, clinical training, and professional development — built exclusively for the dental fraternity.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#cta">Get Started Free</a>
+        <a class="btn-secondary" href="#programs">Explore Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><h3>12,000+</h3><p>Dental Professionals</p></div>
+        <div class="stat-item"><h3>98%</h3><p>Satisfaction Rate</p></div>
+        <div class="stat-item"><h3>200+</h3><p>Expert Modules</p></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="card-header">
+          <div class="avatar">DG</div>
+          <div class="card-header-text">
+            <h4>Your AI Learning Path</h4>
+            <p>Personalized for Dr. Priya S.</p>
+          </div>
+        </div>
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-label"><span>Endodontics Mastery</span><span>82%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Implantology Basics</span><span>67%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:67%; animation-delay:0.2s"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Digital Dentistry</span><span>45%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%; animation-delay:0.4s"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Practice Management</span><span>91%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:91%; animation-delay:0.6s"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-top">
+        <div class="badge-icon gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8952A" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div><p style="font-size:0.8rem;font-weight:600;color:#0F1F2E">AI Score: 94/100</p><p style="font-size:0.72rem;color:#6B7A8D">Clinical Assessment</p></div>
+      </div>
+
+      <div class="floating-badge badge-bottom">
+        <div class="badge-icon teal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6E6E" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div><p style="font-size:0.8rem;font-weight:600;color:#0F1F2E">Module Completed</p><p style="font-size:0.72rem;color:#6B7A8D">Oral Surgery Level 3</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">A Complete Ecosystem for Dental Excellence</h2>
+    <p class="section-sub">Everything a dental professional needs — from foundational knowledge to advanced clinical skills — powered by AI.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 019 9c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9zm0 4v5l4 2"/></svg>
+        </div>
+        <h3>AI-Personalized Learning</h3>
+        <p>Adaptive curricula that evolve with your skill level, practice type, and career goals — no two journeys are the same.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.72v6.56a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        </div>
+        <h3>Live & Recorded Sessions</h3>
+        <p>Expert-led webinars, live case discussions, and a rich library of recorded clinical demonstrations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h3>Clinical Assessment Tools</h3>
+        <p>AI-evaluated case submissions, X-ray analysis practice, and instant feedback from virtual faculty.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Peer Community</h3>
+        <p>A thriving network of 12,000+ dental professionals to collaborate, refer patients, and grow together.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        </div>
+        <h3>Continuing Education (CE)</h3>
+        <p>DCI-aligned credit-based programs for BDS, MDS, and practising dentists. Earn certifications that matter.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM21 9H3M21 15H3M12 3v18"/></svg>
+        </div>
+        <h3>Practice Growth Suite</h3>
+        <p>Business coaching, marketing playbooks, and AI tools to help you build a thriving dental practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-tag">The Journey</div>
+    <h2 class="section-title">How Dental Gurukul Works</h2>
+    <p class="section-sub">From sign-up to mastery in four seamless steps — our AI guides you every step of the way.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Create Your Profile</h3>
+        <p>Tell us your specialisation, experience level, and learning goals. The AI builds your personalised path.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Learn Your Way</h3>
+        <p>Access modules, live sessions, and clinical simulations on any device, at your own pace.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Get AI Feedback</h3>
+        <p>Submit cases, take assessments, and receive instant AI-powered evaluation with actionable insights.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Earn & Grow</h3>
+        <p>Receive certified credentials, build your reputation, and attract more patients to your practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="section-inner">
+    <div class="section-tag">Programs</div>
+    <h2 class="section-title">Training Built for Every Dentist</h2>
+    <p class="section-sub">From fresh graduates to seasoned specialists — we have a programme designed for your stage of practice.</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-tag">Foundation</div>
+        <h3>Dental Essentials Track</h3>
+        <p>Core clinical skills, patient communication, and practice setup fundamentals for new graduates and early-career dentists.</p>
+        <div class="program-meta">
+          <span>⏱ 3 Months</span>
+          <span>📚 40+ Modules</span>
+          <span>🎓 CE Credits</span>
+        </div>
+      </div>
+      <div class="program-card featured">
+        <div class="program-tag">Most Popular</div>
+        <h3>Advanced Clinical Mastery</h3>
+        <p>Deep-dive specialisation tracks in Endodontics, Implantology, Orthodontics, and Cosmetic Dentistry with AI case reviews.</p>
+        <div class="program-meta">
+          <span>⏱ 6 Months</span>
+          <span>📚 120+ Modules</span>
+          <span>🎓 CE Credits</span>
+        </div>
+      </div>
+      <div class="program-card">
+        <div class="program-tag">Leadership</div>
+        <h3>Dental Entrepreneur Program</h3>
+        <p>Practice management, digital marketing, team building, and financial planning to scale your dental business.</p>
+        <div class="program-meta">
+          <span>⏱ 4 Months</span>
+          <span>📚 60+ Modules</span>
+          <span>🎓 Certificate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">Trusted by Dental Professionals Across India</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Dental Gurukul completely transformed how I approach complex endo cases. The AI feedback on my submissions was more detailed than any mentor review I'd received before."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div class="testi-info">
+            <h5>Dr. Anjali Kulkarni</h5>
+            <p>Endodontist, Pune</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I doubled my implant case acceptance rate within 3 months of completing the Advanced Clinical Mastery track. The business modules are equally brilliant."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">RS</div>
+          <div class="testi-info">
+            <h5>Dr. Rahul Sharma</h5>
+            <p>Implantologist, Delhi</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"As a fresh BDS graduate, Dental Gurukul gave me confidence and clinical clarity that my college degree simply could not. It's truly the future of dental education."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div class="testi-info">
+            <h5>Dr. Priya Mehta</h5>
+            <p>General Dentist, Bengaluru</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Ready to Transform Your Dental Career?</h2>
+  <p>Join 12,000+ dental professionals already learning smarter with AI. Start free today.</p>
+  <div class="cta-actions">
+    <a class="btn-primary" href="#" style="padding:16px 36px;font-size:1.05rem">Start for Free</a>
+    <a href="#" style="color:rgba(255,255,255,0.6);font-size:0.9rem;text-decoration:none;padding:16px 20px">Book a Demo →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#">Dental Gurukul</a>
+    <ul class="footer-links">
+      <li><a href="#">Programs</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+  </div>
+  <p class="footer-copy">© 2026 Dental Gurukul. All rights reserved. Empowering India's dental fraternity with AI.</p>
+</footer>
+
+</body>
+</html>
